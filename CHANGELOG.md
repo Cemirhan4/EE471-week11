@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/Cemirhan4/EE471-week11/compare/v1.0.1...v1.1.0) (2026-12-07)
+
+### Features
+
+* Readme file changed feature. ([023d017](https://github.com/Cemirhan4/EE471-week11/commit/023d01715e45ac83b0ad709aa52b6a97dcc9cc62))
+
 ## [1.0.1](https://github.com/Cemirhan4/EE471-week11/compare/v1.0.0...v1.0.1) (2026-12-07)
 
 ### Bug Fixes
