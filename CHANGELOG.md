@@ -1,3 +1,11 @@
+## [2.0.0](https://github.com/Cemirhan4/EE471-week11/compare/v1.1.0...v2.0.0) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* Readme file changed major.
+
+* Merge pull request [#3](https://github.com/Cemirhan4/EE471-week11/issues/3) from Cemirhan4/break/readme-file-changed ([9782afc](https://github.com/Cemirhan4/EE471-week11/commit/9782afccfddd9b401c85327836deedeed8489979))
+
 ## [1.1.0](https://github.com/Cemirhan4/EE471-week11/compare/v1.0.1...v1.1.0) (2026-12-07)
 
 ### Features
