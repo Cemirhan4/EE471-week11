@@ -55,15 +55,15 @@ jobs:
         run: |
           $workDir = (Get-Location).Path
           $pythonExe = Join-Path $workDir ".venv\Scripts\python.exe"
-          Remove-Item Env:RUNNER_TRACKING_ID -ErrorAction SilentlyContinue
-          $proc = Start-Process -FilePath $pythonExe `
-            -ArgumentList "manage.py", "runserver", "127.0.0.1:8000", "--noreload" `
-            -WorkingDirectory $workDir `
-            -WindowStyle Hidden `
-            -RedirectStandardOutput (Join-Path $workDir "server.out.log") `
-            -RedirectStandardError (Join-Path $workDir "server.err.log") `
-            -PassThru
-          Set-Content -Path (Join-Path $workDir ".server.pid") -Value $proc.Id
+          $cmd = "`"$pythonExe`" manage.py runserver 127.0.0.1:8000 --noreload"
+          $res = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
+            CommandLine      = $cmd
+            CurrentDirectory = $workDir
+          }
+          if ($res.ReturnValue -ne 0) {
+            throw "Failed to start Django server via WMI (ReturnValue=$($res.ReturnValue))"
+          }
+          Set-Content -Path (Join-Path $workDir ".server.pid") -Value $res.ProcessId
           Start-Sleep -Seconds 3
           $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/polls/" -UseBasicParsing -TimeoutSec 10
-          Write-Host "Deployed version $(Get-Content VERSION) - HTTP $($resp.StatusCode)"
+          Write-Host "Deployed version $(Get-Content VERSION) (PID $($res.ProcessId)) - HTTP $($resp.StatusCode)"
