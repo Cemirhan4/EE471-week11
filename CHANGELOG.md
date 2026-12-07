@@ -1,3 +1,9 @@
+## [2.0.2](https://github.com/Cemirhan4/EE471-week11/compare/v2.0.1...v2.0.2) (2026-12-07)
+
+### Bug Fixes
+
+* detach Django server via WMI so it persists after runner job ([480a80d](https://github.com/Cemirhan4/EE471-week11/commit/480a80d0b4db0305f74e871b4707cda1765808d7))
+
 ## [2.0.1](https://github.com/Cemirhan4/EE471-week11/compare/v2.0.0...v2.0.1) (2026-12-07)
 
 ### Bug Fixes
