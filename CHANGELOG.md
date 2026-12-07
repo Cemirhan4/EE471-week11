@@ -1,3 +1,9 @@
+## [2.0.1](https://github.com/Cemirhan4/EE471-week11/compare/v2.0.0...v2.0.1) (2026-12-07)
+
+### Bug Fixes
+
+* trigger CD localhost deployment ([6992896](https://github.com/Cemirhan4/EE471-week11/commit/69928962f3841c653a86a99ad83123c27b9a16fe))
+
 ## [2.0.0](https://github.com/Cemirhan4/EE471-week11/compare/v1.1.0...v2.0.0) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
