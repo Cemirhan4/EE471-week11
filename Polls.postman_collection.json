@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "EE 471 Week 10 Django Polls",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "List published polls",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/polls/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "polls",
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"The demo poll is listed\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const match = pm.response.text().match(/href=\"\\/polls\\/(\\d+)\\/\">Which backend framework should we learn\\?/);",
+              "    pm.expect(match).to.not.equal(null);",
+              "    pm.collectionVariables.set(\"questionId\", match[1]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open the poll",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/polls/{{questionId}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "polls",
+            "{{questionId}}",
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"The form provides a choice and a CSRF token\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const html = pm.response.text();",
+              "    pm.collectionVariables.set(\"csrfToken\", html.match(/name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"/)[1]);",
+              "    pm.collectionVariables.set(\"choiceId\", html.match(/name=\"choice\"[^>]*value=\"(\\d+)\"/)[1]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read the previous vote total",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/polls/{{questionId}}/results/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "polls",
+            "{{questionId}}",
+            "results",
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Results include a Django vote count\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const match = pm.response.text().match(/Django\\s+—\\s+(\\d+) vote/);",
+              "    pm.expect(match).to.not.equal(null);",
+              "    pm.collectionVariables.set(\"previousVotes\", match[1]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vote for Django",
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/polls/{{questionId}}/vote/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "polls",
+            "{{questionId}}",
+            "vote",
+            ""
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrfmiddlewaretoken",
+              "value": "{{csrfToken}}",
+              "type": "text"
+            },
+            {
+              "key": "choice",
+              "value": "{{choiceId}}",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"A successful vote redirects to results\", function () {",
+              "    pm.response.to.have.status(302);",
+              "    pm.expect(pm.response.headers.get(\"Location\")).to.eql(`/polls/${pm.collectionVariables.get(\"questionId\")}/results/`);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify the new vote total",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/polls/{{questionId}}/results/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "polls",
+            "{{questionId}}",
+            "results",
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"The vote total increased by one\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const current = Number(pm.response.text().match(/Django\\s+—\\s+(\\d+) vote/)[1]);",
+              "    pm.expect(current).to.eql(Number(pm.collectionVariables.get(\"previousVotes\")) + 1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

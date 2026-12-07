@@ -1,0 +1,10 @@
+body {
+  background: white url("images/background.png") no-repeat top left;
+  color: #18372e;
+  font: 1rem/1.6 system-ui, sans-serif;
+  margin: 2rem;
+}
+
+li a {
+  color: #176343;
+}
