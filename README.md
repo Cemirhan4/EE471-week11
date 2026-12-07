@@ -1,3 +1,4 @@
+<!-- This is a bug fix -->
 # EE 471 Week 10 Task 2
 
 A Django 6.0 polls application built through [parts 1–7 of the Django tutorial](https://docs.djangoproject.com/en/6.0/intro/tutorial01/).
