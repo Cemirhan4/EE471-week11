@@ -33,15 +33,21 @@ class PublicationTests(TestCase):
         published = [create_question(f"Poll {day}", -day) for day in range(1, 7)]
         create_question("Future poll", 1)
         response = self.client.get(reverse("polls:index"))
-        self.assertQuerySetEqual(response.context["latest_question_list"], published[:5])
+        self.assertQuerySetEqual(
+            response.context["latest_question_list"], published[:5]
+        )
 
     def test_detail_and_results_only_show_published_questions(self):
         future = create_question("Future poll", 1)
         published = create_question("Published poll", -1)
         for route in ["polls:detail", "polls:results"]:
             with self.subTest(route=route):
-                self.assertEqual(self.client.get(reverse(route, args=[future.pk])).status_code, 404)
-                self.assertContains(self.client.get(reverse(route, args=[published.pk])), published)
+                self.assertEqual(
+                    self.client.get(reverse(route, args=[future.pk])).status_code, 404
+                )
+                self.assertContains(
+                    self.client.get(reverse(route, args=[published.pk])), published
+                )
 
 
 class VoteTests(TestCase):
@@ -52,7 +58,9 @@ class VoteTests(TestCase):
 
     def test_vote_increments_choice_and_redirects(self):
         response = self.client.post(self.url, {"choice": self.choice.pk})
-        self.assertRedirects(response, reverse("polls:results", args=[self.question.pk]))
+        self.assertRedirects(
+            response, reverse("polls:results", args=[self.question.pk])
+        )
         self.choice.refresh_from_db()
         self.assertEqual(self.choice.votes, 1)
 
@@ -74,7 +82,9 @@ class VoteTests(TestCase):
     def test_future_question_cannot_be_voted_on(self):
         question = create_question("Upcoming poll", 1)
         choice = question.choice_set.create(choice_text="Option")
-        response = self.client.post(reverse("polls:vote", args=[question.pk]), {"choice": choice.pk})
+        response = self.client.post(
+            reverse("polls:vote", args=[question.pk]), {"choice": choice.pk}
+        )
         self.assertEqual(response.status_code, 404)
         choice.refresh_from_db()
         self.assertEqual(choice.votes, 0)
