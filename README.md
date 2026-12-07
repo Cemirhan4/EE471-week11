@@ -1,3 +1,4 @@
+<!-- This is a feature update -->
 <!-- This is a bug fix -->
 # EE 471 Week 10 Task 2
 
