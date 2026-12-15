@@ -104,3 +104,13 @@ class HelloApiTests(TestCase):
             json.loads(response.content),
             {"error": "name parameter is required"},
         )
+
+    def test_hello_blank_name_returns_400(self):
+        for value in ["", "   ", "\t\n"]:
+            with self.subTest(value=repr(value)):
+                response = self.client.get("/api/hello/", {"name": value})
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(
+                    json.loads(response.content),
+                    {"error": "name parameter is required"},
+                )

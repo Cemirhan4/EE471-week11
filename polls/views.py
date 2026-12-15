@@ -11,9 +11,9 @@ from .models import Choice, Question
 
 def hello(request):
     name = request.GET.get("name")
-    if not name:
+    if name is None or not name.strip():
         return JsonResponse({"error": "name parameter is required"}, status=400)
-    return JsonResponse({"message": f"Hello, {name}!"})
+    return JsonResponse({"message": f"Hello, {name.strip()}!"})
 
 
 def published_questions():
