@@ -1,0 +1,33 @@
+name: CI Linting
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ruff and pre-commit
+        run: python -m pip install ruff==0.17.6 pre-commit==4.7.0
+
+      - name: Run pre-commit on all files
+        run: pre-commit run --all-files --show-diff-on-failure
+
+      - name: Check Python lint and formatting
+        run: |
+          ruff check .
+          ruff format --check .

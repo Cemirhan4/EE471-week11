@@ -1,7 +1,7 @@
 """Update the root VERSION file from the version argument passed by semantic-release."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 
 def main() -> int:
