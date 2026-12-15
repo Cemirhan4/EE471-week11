@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 
 from django.test import TestCase
@@ -88,3 +89,18 @@ class VoteTests(TestCase):
         self.assertEqual(response.status_code, 404)
         choice.refresh_from_db()
         self.assertEqual(choice.votes, 0)
+
+
+class HelloApiTests(TestCase):
+    def test_hello_returns_greeting(self):
+        response = self.client.get("/api/hello/", {"name": "Ali"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(json.loads(response.content), {"message": "Hello, Ali!"})
+
+    def test_hello_missing_name_returns_400(self):
+        response = self.client.get("/api/hello/")
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            json.loads(response.content),
+            {"error": "name parameter is required"},
+        )
